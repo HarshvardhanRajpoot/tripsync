@@ -177,3 +177,23 @@ export interface ExploreResult {
   note: string | null
   places: ExplorePlace[]
 }
+
+// ---------- expenses ----------
+export const EXPENSE_CATEGORIES = ['travel', 'stay', 'food', 'activities', 'other'] as const
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number]
+
+export interface Expense {
+  id: number
+  description: string
+  amount: number
+  category: ExpenseCategory
+  paid_by: number
+  paid_by_name: string
+  created_at: string | null
+}
+
+export interface ExpensePayload {
+  description: string
+  amount: number
+  category: ExpenseCategory
+}

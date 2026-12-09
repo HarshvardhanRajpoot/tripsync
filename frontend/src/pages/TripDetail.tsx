@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { api, errorMessage } from '../api'
 import BudgetBreakdown from '../components/BudgetBreakdown'
+import ExpenseTracker from '../components/ExpenseTracker'
 import { INTEREST_OPTIONS, PACE_OPTIONS, isInterestTag, isPace } from '../types'
 import type { AiPlan, BudgetStyle, InterestTag, MemberPreference, Pace, Trip } from '../types'
 
@@ -193,6 +194,8 @@ function TripDetail() {
       </div>
 
       {error && <p className="form-error">{error}</p>}
+
+      <ExpenseTracker tripId={id} totalBudget={trip.total_budget} />
 
       <h2 className="section-label">Your preferences</h2>
       <form

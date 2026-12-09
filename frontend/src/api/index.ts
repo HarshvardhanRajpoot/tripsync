@@ -3,6 +3,8 @@ import type {
   AiPlan,
   AiPlanRequest,
   ExploreResult,
+  Expense,
+  ExpensePayload,
   LoginPayload,
   MemberPreference,
   Preference,
@@ -36,7 +38,7 @@ export function errorMessage(err: unknown): string {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'DELETE'
   body?: unknown
   auth?: boolean
 }
@@ -89,6 +91,12 @@ export const api = {
   generateAiPlan: (tripId: string | number, data: AiPlanRequest) =>
     request<AiPlan>(`/api/trips/${tripId}/ai-plan`, { method: 'POST', body: data, auth: true }),
   getAiPlan: (tripId: string | number) => request<AiPlan>(`/api/trips/${tripId}/ai-plan`, { auth: true }),
+
+  listExpenses: (tripId: string | number) => request<Expense[]>(`/api/trips/${tripId}/expenses`, { auth: true }),
+  addExpense: (tripId: string | number, data: ExpensePayload) =>
+    request<Expense>(`/api/trips/${tripId}/expenses`, { method: 'POST', body: data, auth: true }),
+  deleteExpense: (tripId: string | number, expenseId: number) =>
+    request<{ ok: boolean }>(`/api/trips/${tripId}/expenses/${expenseId}`, { method: 'DELETE', auth: true }),
 
   exploreStates: () => request<string[]>('/api/explore/states', { auth: true }),
   exploreDistricts: (state: string) =>

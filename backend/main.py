@@ -12,6 +12,7 @@ import places_service
 import routes_optimizer
 import routes_explore
 import routes_ai
+import routes_expenses
 
 def _cors_origins() -> list[str]:
     """Browser origins allowed to call this API. On the host, set CORS_ORIGINS to your frontend URL."""
@@ -24,6 +25,7 @@ app = FastAPI(title="TripSync API")
 app.include_router(routes_optimizer.router)
 app.include_router(routes_explore.router)
 app.include_router(routes_ai.router)
+app.include_router(routes_expenses.router)
 
 app.add_middleware(
     CORSMiddleware,

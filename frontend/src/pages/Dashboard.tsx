@@ -3,6 +3,7 @@ import type { FormEvent, MouseEvent } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { api, errorMessage } from '../api'
 import type { Trip, User } from '../types'
+import TravelCarousel from '../components/TravelCarousel'
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -222,6 +223,8 @@ function Dashboard() {
           <button className="btn-secondary" onClick={handleLogout}>Log out</button>
         </div>
       </div>
+
+      <TravelCarousel />
 
       <div className="hero">
         <div>

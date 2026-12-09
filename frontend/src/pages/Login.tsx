@@ -3,6 +3,8 @@ import type { FormEvent } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { api, errorMessage } from '../api'
 
+import TravelCarousel from '../components/TravelCarousel'
+
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -27,9 +29,7 @@ function Login() {
 
   return (
     <div className="auth-screen">
-      <div className="blob blob-1" />
-      <div className="blob blob-2" />
-      <div className="blob blob-3" />
+      <TravelCarousel />
       <div className="auth-card">
         <div className="auth-brand"><span className="dot" /> TripSync</div>
         <form onSubmit={handleSubmit} className="auth-form">
