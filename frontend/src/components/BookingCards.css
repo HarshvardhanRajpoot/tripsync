@@ -1,0 +1,159 @@
+/* ---------- Booking cards (home page) ---------- */
+
+.svc { margin: 0.5rem 0 2.2rem; }
+.svc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; margin-bottom: 1rem; }
+.svc-head .section-label { margin-bottom: 0; }
+.svc-sub { margin: 0; color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; }
+
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+
+/* entrance: cards float up one after another */
+.svc-item { animation: svc-in 0.6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+@keyframes svc-in { from { opacity: 0; transform: translateY(22px) scale(0.96); } }
+
+.svc-card {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
+  position: relative;
+  display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+  padding: 0; border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(26, 20, 66, 0.1);
+  color: var(--ink); text-align: left; cursor: pointer; overflow: hidden;
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+}
+.svc-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+  background: radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 60%);
+}
+.svc-card:hover, .svc-card:focus-visible {
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow: 0 22px 44px rgba(108, 92, 231, 0.22);
+}
+.svc-card:hover::after, .svc-card:focus-visible::after { opacity: 1; }
+.svc-card:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.svc-card:active { transform: perspective(800px) translateY(-2px) scale(0.985); }
+
+/* scene strip */
+.svc-scene { position: relative; display: block; height: 104px; overflow: hidden; }
+.svc-svg { display: block; width: 100%; height: 100%; }
+.svc-card:hover .svc-svg { filter: saturate(1.15); }
+
+.tint-sky    { background: linear-gradient(160deg, #9CCBFF, #C9B8FF); }
+.tint-peach  { background: linear-gradient(160deg, #FFD6BD, #FFB48D); }
+.tint-night  { background: linear-gradient(160deg, #3B2F8F, #7A6BF0); }
+.tint-mint   { background: linear-gradient(160deg, #C8F4EA, #8FE3CF); }
+.tint-sun    { background: linear-gradient(160deg, #FFF1B8, #FFDB7A); }
+.tint-rose   { background: linear-gradient(160deg, #FFC9DB, #FF9BAE); }
+.tint-lilac  { background: linear-gradient(160deg, #DCD3FF, #B2A3FF); }
+.tint-teal   { background: linear-gradient(160deg, #C5F1FF, #78DCCF); }
+
+.svc-badge, .svc-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--purple); background: #fff; border-radius: 20px; padding: 0.18rem 0.55rem;
+}
+.svc-badge { position: absolute; top: 0.55rem; left: 0.55rem; box-shadow: 0 4px 10px rgba(26, 20, 66, 0.12); }
+.svc-badge i, .svc-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); animation: svc-pulse 1.6s ease-in-out infinite; }
+@keyframes svc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 74, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(255, 107, 74, 0); } }
+
+.svc-body { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 1rem 0.2rem; }
+.svc-body strong { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 600; }
+.svc-body span { color: var(--ink-soft); font-size: 0.78rem; font-weight: 500; line-height: 1.35; }
+.svc-open { margin-top: auto; padding: 0.5rem 1rem 0.85rem; font-size: 0.78rem; font-weight: 700; color: var(--purple); }
+.svc-open b { display: inline-block; transition: transform 0.2s ease; }
+.svc-card:hover .svc-open b { transform: translateX(5px); }
+
+/* ---------- scene animations (all transform / opacity only) ---------- */
+/* SVG transform origins: by default an element turns around the origin of its
+   own coordinate system (scenes put those groups inside a translate(), so they
+   pivot on their centre). Shapes that should pivot on their own middle use
+   transform-box: fill-box. */
+
+.sc-cloud-a { animation: sc-drift 9s linear infinite; }
+.sc-cloud-b { animation: sc-drift 13s linear infinite; animation-delay: -6s; }
+@keyframes sc-drift { from { transform: translateX(-30px); } to { transform: translateX(50px); } }
+
+.sc-plane { animation: sc-fly 5.5s ease-in-out infinite; }
+@keyframes sc-fly {
+  0%   { transform: translate(-30px, 14px) rotate(-14deg); }
+  50%  { transform: translate(100px, -12px) rotate(0deg); }
+  100% { transform: translate(230px, 2px) rotate(9deg); }
+}
+
+.sc-scroll { animation: sc-slide 2.4s linear infinite; }
+@keyframes sc-slide { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+.sc-ties { animation: sc-ties 0.7s linear infinite; }
+@keyframes sc-ties { to { stroke-dashoffset: -18; } }
+.sc-bob { animation: sc-bob 0.5s ease-in-out infinite alternate; }
+@keyframes sc-bob { to { transform: translateY(-1.2px); } }
+.sc-smoke { transform-box: fill-box; transform-origin: center; animation: sc-puff 2.7s ease-out infinite; opacity: 0; }
+@keyframes sc-puff { 0% { opacity: 0.85; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(-18px, -24px) scale(1.7); } }
+
+.sc-win { animation: sc-glow 2.6s ease-in-out infinite; }
+@keyframes sc-glow { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } }
+.sc-star { animation: sc-glow 2.2s ease-in-out infinite; }
+
+.sc-wheel { animation: sc-spin 0.6s linear infinite; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+.sc-speed { animation: sc-speed 0.9s ease-out infinite; }
+@keyframes sc-speed { from { opacity: 0.9; transform: translateX(14px); } to { opacity: 0; transform: translateX(-16px); } }
+
+.sc-hop { transform-box: fill-box; transform-origin: center; animation: sc-hop 1.5s cubic-bezier(.3, .7, .4, 1) infinite; }
+@keyframes sc-hop { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-16px) rotate(-3deg); } 60% { transform: translateY(-16px) rotate(3deg); } }
+.sc-shadow { transform-box: fill-box; transform-origin: center; animation: sc-shadow 1.5s cubic-bezier(.3, .7, .4, 1) infinite; }
+@keyframes sc-shadow { 0%, 100% { transform: scale(1); opacity: 0.22; } 50% { transform: scale(0.65); opacity: 0.1; } }
+.sc-twinkle { transform-box: fill-box; transform-origin: center; animation: sc-twinkle 1.8s ease-in-out infinite; }
+@keyframes sc-twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* ferris wheel turns about the centre of its translate() wrapper */
+.sc-spin { animation: sc-spin 14s linear infinite; }
+.svc-card:hover .sc-spin { animation-duration: 5s; }
+.sc-ring { transform-box: fill-box; transform-origin: center; animation: sc-ring 2.6s ease-out infinite; opacity: 0; }
+@keyframes sc-ring { 0% { opacity: 0.8; transform: scale(0.8); } 100% { opacity: 0; transform: scale(1.9); } }
+.sc-check { stroke-dasharray: 34; animation: sc-check 2.8s ease-in-out infinite; }
+@keyframes sc-check { 0% { stroke-dashoffset: 34; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 34; } }
+
+/* ---------- Upcoming dialog ---------- */
+.svc-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+  background: rgba(26, 20, 66, 0.45); backdrop-filter: blur(6px);
+  animation: svc-fade 0.2s ease both;
+}
+.svc-modal {
+  width: min(430px, 100%); max-height: 92vh; overflow: auto;
+  background: #fff; border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(26, 20, 66, 0.35);
+  animation: svc-pop 0.35s cubic-bezier(.2, 1.2, .3, 1) both;
+}
+.svc-modal-scene { height: 160px; }
+.svc-modal-scene .svc-svg { height: 100%; }
+.svc-modal-body { padding: 1.4rem 1.6rem 1.7rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.svc-pill { align-self: flex-start; background: var(--bg-tint); }
+.svc-modal-body h3 { font-size: 1.45rem; line-height: 1.2; }
+.svc-modal-body p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.svc-perks { list-style: none; margin: 0.2rem 0 0.4rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.svc-perks li { position: relative; padding-left: 1.7rem; font-size: 0.9rem; font-weight: 500; animation: svc-in 0.4s ease both; }
+.svc-perks li:nth-child(1) { animation-delay: 0.15s; }
+.svc-perks li:nth-child(2) { animation-delay: 0.25s; }
+.svc-perks li:nth-child(3) { animation-delay: 0.35s; }
+.svc-perks li::before {
+  content: '✓'; position: absolute; left: 0; top: 0.05rem; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; color: #fff; background: var(--mint);
+}
+.svc-close { width: 100%; margin-top: 0.3rem; }
+@keyframes svc-fade { from { opacity: 0; } }
+@keyframes svc-pop { from { opacity: 0; transform: translateY(24px) scale(0.92); } }
+
+@media (max-width: 860px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 340px) { .svc-grid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card { transform: none !important; }
+  .svc-badge i, .svc-pill i { animation: none; }
+}

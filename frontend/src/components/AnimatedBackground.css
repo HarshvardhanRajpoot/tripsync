@@ -1,0 +1,63 @@
+/* ---------- Animated home page background ---------- */
+
+.bg-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+/* 1. aurora blobs */
+.bg-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; will-change: transform; }
+.bg-blob-1 { width: 48vmax; height: 48vmax; top: -16vmax; left: -14vmax; background: #FF9E80; animation: bg-drift-a 24s ease-in-out infinite alternate; }
+.bg-blob-2 { width: 44vmax; height: 44vmax; top: -10vmax; right: -16vmax; background: #8B7CF6; animation: bg-drift-b 28s ease-in-out infinite alternate; }
+.bg-blob-3 { width: 42vmax; height: 42vmax; bottom: -18vmax; left: -10vmax; background: #5FE0CA; animation: bg-drift-b 26s ease-in-out infinite alternate-reverse; }
+.bg-blob-4 { width: 32vmax; height: 32vmax; bottom: -10vmax; right: -8vmax; background: #FFD76A; opacity: 0.45; animation: bg-drift-a 30s ease-in-out infinite alternate-reverse; }
+@keyframes bg-drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(9vmax, 7vmax) scale(1.18); } }
+@keyframes bg-drift-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-8vmax, 6vmax) scale(0.92); } }
+
+/* 2. dotted texture, fading in and out down the page */
+.bg-dots {
+  position: absolute; inset: 0; opacity: 0.55;
+  background-image: radial-gradient(rgba(108, 92, 231, 0.2) 1.3px, transparent 1.5px);
+  background-size: 30px 30px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+}
+
+/* 3. flight routes */
+.bg-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg-route-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 14; opacity: 0.4; animation: bg-march 3.5s linear infinite; }
+.bg-route-line-b { animation-direction: reverse; }
+@keyframes bg-march { to { stroke-dashoffset: -32; } }
+.bg-ripple { transform-box: fill-box; transform-origin: center; animation: bg-ripple 3.2s ease-out infinite; opacity: 0; }
+@keyframes bg-ripple { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(4.2); } }
+
+/* 4. clouds */
+.bg-cloud { position: absolute; left: -30vw; height: 70px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); filter: blur(10px); will-change: transform; }
+.bg-cloud::before { content: ''; position: absolute; left: 22%; bottom: 40%; width: 46%; height: 120%; border-radius: 50%; background: inherit; }
+.bg-cloud-1 { top: 12%; width: 240px; animation: bg-cloud 70s linear infinite; }
+.bg-cloud-2 { top: 46%; width: 320px; opacity: 0.8; animation: bg-cloud 95s linear infinite; animation-delay: -40s; }
+.bg-cloud-3 { top: 76%; width: 200px; opacity: 0.7; animation: bg-cloud 80s linear infinite; animation-delay: -62s; }
+@keyframes bg-cloud { from { transform: translateX(0); } to { transform: translateX(160vw); } }
+
+/* 5. sparkles */
+.bg-spark { position: absolute; bottom: -20px; border-radius: 50%; opacity: 0; will-change: transform, opacity; animation: bg-rise linear infinite; }
+@keyframes bg-rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  50%  { transform: translate(18px, -55vh); opacity: 0.45; }
+  90%  { opacity: 0.8; }
+  100% { transform: translate(-12px, -112vh); opacity: 0; }
+}
+
+/* page content sits above the backdrop, and picks up a frosted look */
+.dash { position: relative; z-index: 1; }
+.dash .stat, .dash .step, .dash .trip-card, .dash .empty-state, .dash .trip-form {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .bg-cloud-2, .bg-spark:nth-child(n+24) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-plane { display: none; }
+  .bg-spark, .bg-ripple { display: none; }
+}
